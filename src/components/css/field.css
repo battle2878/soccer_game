@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #388E3C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-header {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.score-board {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1B5E20;
+}
+
+.game-container {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    background-color: #81C784;
+    border: 1px solid white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+}
+
+.field {
+    width: 100%;
+    height: 100%;
+    background-color: #81C784;
+    position: relative;
+}
+
+.center-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: white;
+    transform: translateX(-50%);
+}
+
+.center-circle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 80px;
+    height: 80px;
+    border: 1px solid white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.goal {
+    position: absolute;
+    width: 60px;
+    height: 100px;
+    background-color: white;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.goal.left {
+    left: 0;
+}
+
+.goal.right {
+    right: 0;
+}
+
+.player {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: #FF7043;
+    border-radius: 50%;
+    border: 1px solid white;
+    transition: all 0.1s ease;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.ball {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: white;
+    border-radius: 50%;
+    border: 1px solid #333;
+    transition: all 0.2s ease;
+    z-index: 5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.controls {
+    margin-top: 20px;
+    text-align: center;
+    color: #616161;
+}
+
+.controls h3 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.control-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #EEEEEE;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #616161;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+.control-btn:hover {
+    background-color: #E0E0E0;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.kick-btn {
+    background-color: #FF7043;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+}
+
+.kick-btn:hover {
+    background-color: #F4511E;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 7px rgba(0,0,0,0.3);
+}
+
+.kick-btn::after {
+    content: '⚽';
+    margin-left: 5px;
+}
+
+.goal-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,193,7,0.95);
+    color: #333;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 850px) {
+    .game-container {
+        width: 90vw;
+        height: auto;
+        aspect-ratio: 800 / 500;
+    }
+}
